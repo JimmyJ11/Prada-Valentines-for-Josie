@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valentine Letter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preconnect" hrefloading="lazy" href="https://fonts.googleapis.com/" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: url("./heart-bg.png") center / cover no-repeat;
+        font-family: "Pixelify Sans", sans-serif;
+        overflow: hidden;
+        cursor: none;
+      }
+
+      /* Envelope Screen */
+      #envelope-container {
+        text-align: center;
+        cursor: pointer;
+      }
+
+      #envelope-container p {
+        font-size: 48px; /* ✅ ENLARGED */
+        margin-top: 10px;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+      }
+
+      #envelope {
+        width: 200px;
+        animation: pulse 1.5s infinite;
+      }
+
+      /* Letter Screen */
+      #letter-container {
+        display: none;
+        position: fixed;
+        inset: 0;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .letter-window {
+        width: 90vw;
+        max-width: 800px;
+        aspect-ratio: 3 / 2;
+        padding-top: 180px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background-image: url("window.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        gap: 10px;
+        transform: scale(1.2);
+        opacity: 0;
+        transition: transform 0.6s ease, opacity 0.6s ease;
+      }
+
+      .letter-window.open {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      /* QUESTION TEXT */
+      #questionText {
+        font-size: 30px;
+        margin: 0;
+      }
+
+      .cat {
+        width: 250px;
+        transition: width 0.4s ease;
+      }
+
+      .letter-window.final .cat {
+        width: 200px;
+      }
+
+      .buttons {
+        display: flex;
+        gap: 30px;
+      }
+
+      .btn {
+        width: 120px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .no-btn {
+        position: relative;
+        transition: transform 0.15s ease;
+      }
+
+      /* Sparkly hearts */
+      .heart {
+        position: fixed;
+        pointer-events: none;
+        font-size: 18px;
+        animation: floatUp 1s ease-out forwards;
+        color: pink;
+        text-shadow: 0 0 6px rgba(255, 150, 180, 0.9);
+      }
+
+      @keyframes floatUp {
+        from { opacity: 1; transform: translateY(0) scale(1); }
+        to { opacity: 0; transform: translateY(-40px) scale(1.5); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Envelope -->
+    <div id="envelope-container">
+      <img src="envelope.png" id="envelope" />
+      <p>♡ Letter for Josie ♡</p>
+    </div>
+
+    <!-- Letter -->
+    <div id="letter-container">
+      <div class="letter-window" id="letter-window">
+        <!-- ✅ THIS is the text that will disappear -->
+        <h1 id="questionText">
+          so boom right will you be my valentines?
+        </h1>
+
+        <img src="cat_heart.png" class="cat" id="catImg" />
+
+        <div class="buttons" id="buttons">
+          <img src="yes.png" class="btn" id="yesBtn" />
+          <img src="no.png" class="btn no-btn" id="noBtn" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const envelope = document.getElementById("envelope-container");
+      const letterContainer = document.getElementById("letter-container");
+      const letterWindow = document.getElementById("letter-window");
+      const questionText = document.getElementById("questionText");
+      const catImg = document.getElementById("catImg");
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const buttons = document.getElementById("buttons");
+
+      envelope.addEventListener("click", () => {
+        envelope.style.display = "none";
+        letterContainer.style.display = "flex";
+        setTimeout(() => letterWindow.classList.add("open"), 50);
+      });
+
+      noBtn.addEventListener("mouseenter", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 100 - 50;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      // 💖 YES BEHAVIOR
+      yesBtn.addEventListener("click", () => {
+        questionText.style.display = "none"; // ✅ correct text removed
+        buttons.style.display = "none";
+        catImg.src = "cat_dance_1.gif";      // ✅ dancing cat
+        letterWindow.classList.add("final");
+      });
+
+      // Sparkly heart trail
+      document.addEventListener("mousemove", (e) => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "♥";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      });
+    </script>
+  </body>
+</html>
